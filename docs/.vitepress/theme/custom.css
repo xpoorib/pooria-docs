@@ -1,0 +1,347 @@
+/* ============================================================
+   POORIA Documentation — Custom Theme
+   Yellow (#F5C518) + Dark Charcoal (#1A1A2E) visual identity
+   ============================================================ */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  --vp-c-brand-1: #F5C518;
+  --vp-c-brand-2: #E0B000;
+  --vp-c-brand-3: #C99D00;
+  --vp-c-brand-soft: rgba(245, 197, 24, 0.14);
+
+  --vp-c-text-1: #1A1A2E;
+  --vp-c-text-2: #3A3A5E;
+  --vp-c-text-3: #6A6A8E;
+
+  --vp-c-bg: #FFFFFF;
+  --vp-c-bg-alt: #F7F7FA;
+  --vp-c-bg-soft: #F0F0F5;
+  --vp-c-bg-mute: #E4E4EA;
+
+  --vp-c-border: #D4D4DA;
+  --vp-c-divider: #E4E4EA;
+  --vp-c-gutter: #D4D4DA;
+
+  --vp-c-default-1: #6A6A8E;
+  --vp-c-default-2: #8A8AAE;
+  --vp-c-default-3: #AAABBE;
+  --vp-c-default-soft: rgba(106, 106, 142, 0.14);
+
+  --vp-c-tip-1: #F5C518;
+  --vp-c-tip-2: #E0B000;
+  --vp-c-tip-3: #C99D00;
+  --vp-c-tip-soft: rgba(245, 197, 24, 0.14);
+
+  --vp-c-warning-1: #F59E0B;
+  --vp-c-warning-2: #D97706;
+  --vp-c-warning-3: #B45309;
+  --vp-c-warning-soft: rgba(245, 158, 11, 0.14);
+
+  --vp-c-danger-1: #DC2626;
+  --vp-c-danger-2: #B91C1C;
+  --vp-c-danger-3: #991B1B;
+  --vp-c-danger-soft: rgba(220, 38, 38, 0.14);
+
+  --vp-home-hero-name-color: #F5C518;
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #F5C518 50%, #1A1A2E 50%);
+  --vp-home-hero-image-filter: blur(44px);
+
+  --vp-nav-height: 64px;
+  --vp-sidebar-width: 272px;
+
+  --pooria-code-bg: #F7F7FA;
+  --pooria-code-border: #E4E4EA;
+}
+
+.dark {
+  --vp-c-brand-1: #F5C518;
+  --vp-c-brand-2: #E0B000;
+  --vp-c-brand-3: #C99D00;
+  --vp-c-brand-soft: rgba(245, 197, 24, 0.16);
+
+  --vp-c-text-1: rgba(255, 255, 245, 0.92);
+  --vp-c-text-2: rgba(235, 235, 225, 0.74);
+  --vp-c-text-3: rgba(215, 215, 205, 0.50);
+
+  --vp-c-bg: #1A1A2E;
+  --vp-c-bg-alt: #16162A;
+  --vp-c-bg-soft: #222240;
+  --vp-c-bg-mute: #2A2A4A;
+
+  --vp-c-border: #3A3A5E;
+  --vp-c-divider: #2A2A4A;
+  --vp-c-gutter: #2A2A4A;
+
+  --vp-c-default-1: #6A6A8E;
+  --vp-c-default-2: #4A4A6E;
+  --vp-c-default-3: #3A3A5E;
+  --vp-c-default-soft: rgba(106, 106, 142, 0.16);
+
+  --vp-c-tip-1: #F5C518;
+  --vp-c-tip-2: #E0B000;
+  --vp-c-tip-3: #C99D00;
+  --vp-c-tip-soft: rgba(245, 197, 24, 0.16);
+
+  --vp-c-warning-1: #F59E0B;
+  --vp-c-warning-2: #D97706;
+  --vp-c-warning-3: #B45309;
+  --vp-c-warning-soft: rgba(245, 158, 11, 0.16);
+
+  --vp-c-danger-1: #EF4444;
+  --vp-c-danger-2: #DC2626;
+  --vp-c-danger-3: #B91C1C;
+  --vp-c-danger-soft: rgba(239, 68, 68, 0.16);
+
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #F5C518 50%, #0F0F23 50%);
+  --vp-home-hero-image-filter: blur(44px) opacity(0.5);
+
+  --pooria-code-bg: #16162A;
+  --pooria-code-border: #2A2A4A;
+}
+
+/* ---- Global ---- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: "liga", "kern";
+}
+
+/* ---- Header ---- */
+.VPNav .VPNavBar .container .title .VPNavBarTitle .logo {
+  width: 32px;
+  height: 32px;
+}
+
+.VPNav .VPNavBar .container .title .VPNavBarTitle .name {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Home Hero ---- */
+.VPHero .name .clip {
+  background: linear-gradient(135deg, #F5C518 0%, #E0B000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.VPHero .tagline {
+  color: var(--vp-c-text-2);
+}
+
+.VPHero .actions .VPButton.brand {
+  background: linear-gradient(135deg, #F5C518, #E0B000);
+  border-color: transparent;
+  color: #1A1A2E;
+  font-weight: 700;
+}
+
+.VPHero .actions .VPButton.brand:hover {
+  background: linear-gradient(135deg, #E0B000, #C99D00);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245, 197, 24, 0.4);
+}
+
+/* ---- Code Blocks ---- */
+.vp-code-group .tabs {
+  background: var(--pooria-code-bg);
+  border: 1px solid var(--pooria-code-border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--pooria-code-border);
+  border-radius: 8px;
+  background: var(--pooria-code-bg);
+}
+
+.dark .vp-doc div[class*="language-"] {
+  background: var(--pooria-code-bg);
+  border-color: var(--pooria-code-border);
+}
+
+/* Inline code */
+.vp-doc :not(pre) > code {
+  background: var(--pooria-code-bg);
+  border: 1px solid var(--pooria-code-border);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  color: var(--vp-c-brand-2);
+  font-weight: 600;
+}
+
+.dark .vp-doc :not(pre) > code {
+  color: var(--vp-c-brand-1);
+}
+
+/* ---- Sidebar ---- */
+.VPSidebar {
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--vp-c-brand-soft);
+  border-left: 3px solid var(--vp-c-brand-1);
+  padding-left: 12px;
+  border-radius: 0 6px 6px 0;
+}
+
+/* ---- Feature cards ---- */
+.VPFeature {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 4px 16px rgba(245, 197, 24, 0.15);
+  transform: translateY(-2px);
+}
+
+.dark .VPFeature:hover {
+  box-shadow: 0 4px 16px rgba(245, 197, 24, 0.08);
+}
+
+/* ---- Custom badge classes ---- */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.badge-stable { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-2); }
+.badge-experimental { background: var(--vp-c-warning-soft); color: var(--vp-c-warning-1); }
+.badge-planned { background: var(--vp-c-default-soft); color: var(--vp-c-default-1); }
+.badge-not-implemented { background: var(--vp-c-danger-soft); color: var(--vp-c-danger-1); }
+
+/* ---- Copy button styling ---- */
+.vp-doc div[class*="language-"] .copy {
+  background: var(--pooria-code-bg);
+  border: 1px solid var(--pooria-code-border);
+  border-radius: 6px;
+}
+
+.vp-doc div[class*="language-"] .copy:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* ---- Custom containers ---- */
+.custom-block.tip {
+  border-color: var(--vp-c-tip-1);
+  background: var(--vp-c-tip-soft);
+}
+.custom-block.warning {
+  border-color: var(--vp-c-warning-1);
+  background: var(--vp-c-warning-soft);
+}
+.custom-block.danger {
+  border-color: var(--vp-c-danger-1);
+  background: var(--vp-c-danger-soft);
+}
+
+/* ---- Tables ---- */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.vp-doc th {
+  background: var(--pooria-code-bg);
+  font-weight: 700;
+  text-align: left;
+}
+.vp-doc tr:nth-child(even) {
+  background: var(--pooria-code-bg);
+}
+.vp-doc td, .vp-doc th {
+  border: 1px solid var(--pooria-code-border);
+  padding: 8px 12px;
+}
+
+/* ---- RTL Support for Persian ---- */
+[dir="rtl"] .VPSidebar {
+  border-right: none;
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+[dir="rtl"] .VPSidebarItem.is-active > .item > .link {
+  border-left: none;
+  border-right: 3px solid var(--vp-c-brand-1);
+  padding-left: 16px;
+  padding-right: 12px;
+  border-radius: 6px 0 0 6px;
+}
+
+[dir="rtl"] .vp-doc table {
+  text-align: right;
+}
+[dir="rtl"] .vp-doc th {
+  text-align: right;
+}
+
+[dir="rtl"] code,
+[dir="rtl"] pre,
+[dir="rtl"] .vp-doc div[class*="language-"] {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="rtl"] .vp-doc :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+[dir="rtl"] .badge {
+  margin-left: 0;
+  margin-right: 6px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .VPNav .VPNavBar .container {
+    padding: 0 16px;
+  }
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  :root {
+    --vp-sidebar-width: 0px;
+  }
+}
+
+/* ---- Syntax highlighting colors (Shiki) ---- */
+.shiki span {
+  transition: color 0.2s ease;
+}
+
+/* Make pooria language label visible */
+.vp-doc div[class*="language-pooria"]::before,
+.vp-doc div[class*="language-por"]::before {
+  content: "pooria";
+}
+
+/* ---- Accessibility ---- */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.VPSkipLink {
+  background: var(--vp-c-brand-1);
+  color: #1A1A2E;
+  font-weight: 700;
+}
