@@ -24,9 +24,11 @@ print("You typed: " + line).
 
 ```pooria
 use IO.
+use Files.
 
-if len(args) == 0 then
-  IO.die("no arguments provided").
+# Fatal exit when a required file is missing
+if not Files.exists("config.txt") then
+  IO.die("config.txt is required").
 end
 ```
 

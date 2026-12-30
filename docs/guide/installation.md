@@ -57,13 +57,15 @@ make test-asan    # everything again under ASan/UBSan with leak detection
 
 ## Running Programs
 
-Once built, you can compile and run POORIA programs:
+Once built, you can compile and run POORIA programs. Both the `.por` and
+`.pooria` file extensions are accepted (`.pooria` is the canonical extension and
+is tried first for extensionless imports):
 
 ```bash
-./por run hello.por       # compile and execute
-./por build hello.por     # compile to .pbc file
-./por check hello.por     # parse + analyze only, don't run
-./por repl                # interactive REPL
+./por run hello.pooria      # compile and execute
+./por build hello.pooria    # compile to a .pbc file
+./por check hello.pooria    # parse + analyze only, don't run
+./por repl                  # interactive REPL
 ```
 
 ## Next Steps

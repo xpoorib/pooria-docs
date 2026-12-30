@@ -19,6 +19,8 @@ use API.
 use DB.
 use JSON.
 use Collections.
+use Binary.
+use Time.
 
 # Open database
 let db be DB.open("tasks").
@@ -37,9 +39,11 @@ Web.get(app, "/tasks", function(req as Map) as Map
   let keys be DB.keys(db).
   let tasks be [].
   for key in keys do
-    let val be DB.get(db, key).
-    let task be JSON.parse(val).
-    Collections.push(tasks, {"id": key, "data": task}).
+    let result be DB.get(db, key).
+    if result[0] == 1 then
+      let text be Binary.bytes_str(result[1]).
+      Collections.push(tasks, {"id": key, "data": JSON.parse(text)}).
+    end
   end
   return API.ok(tasks).
 end).
@@ -47,11 +51,12 @@ end).
 # Get task by ID
 Web.get(app, "/tasks/:id", function(req as Map) as Map
   let id be API.path_param(req, "id").
-  let val be DB.get(db, id).
-  if val == nil then
+  let result be DB.get(db, id).
+  if result[0] == 0 then
     return API.not_found("Task not found").
   end
-  return API.ok({"id": id, "data": JSON.parse(val)}).
+  let text be Binary.bytes_str(result[1]).
+  return API.ok({"id": id, "data": JSON.parse(text)}).
 end).
 
 # Create task
@@ -62,18 +67,19 @@ Web.post(app, "/tasks", function(req as Map) as Map
     return API.bad_request("Missing fields: " + JSON.stringify(missing)).
   end
   let id be to_text(Time.now()).
-  DB.put(db, id, JSON.stringify(body)).
+  DB.put(db, id, Binary.str_bytes(JSON.stringify(body))).
   return API.created({"id": id, "data": body}).
 end).
 
 # Update task
 Web.put(app, "/tasks/:id", function(req as Map) as Map
   let id be API.path_param(req, "id").
-  if not DB.has(db, id) then
+  let result be DB.get(db, id).
+  if result[0] == 0 then
     return API.not_found("Task not found").
   end
   let body be API.body_object(req).
-  DB.put(db, id, JSON.stringify(body)).
+  DB.put(db, id, Binary.str_bytes(JSON.stringify(body))).
   return API.ok({"id": id, "data": body}).
 end).
 
@@ -101,6 +107,24 @@ let db be DB.open("tasks").
 
 Creates `tasks.pdb`, `tasks.idx`, and `tasks.wal` files for persistent storage.
 
+### The DB contract
+
+`DB` is a key-value store over **byte lists**, not text. Two rules matter here:
+
+- `DB.put(db, key, val)` stores `val` as a `List[Int]` of bytes. To store JSON
+  text, encode it: `Binary.str_bytes(JSON.stringify(body))`.
+- `DB.get(db, key)` returns a two-element `List[Any]`: `[1, value]` when present,
+  `[0, []]` when absent, `[-1, []]` when corrupt. Check `result[0]` before using
+  `result[1]`, and decode with `Binary.bytes_str(result[1])`.
+
+```pooria
+let result be DB.get(db, id).
+if result[0] == 0 then
+  return API.not_found("Task not found").
+end
+let text be Binary.bytes_str(result[1]).
+```
+
 ### Error Middleware
 
 ```pooria
@@ -119,7 +143,8 @@ if len(missing) > 0 then
 end
 ```
 
-`API.body_object` parses the body and ensures it's a Map. `API.missing_fields` checks for required fields.
+`API.body_object` parses the body and ensures it's a Map. `API.missing_fields`
+checks for required fields.
 
 ### Response Envelopes
 
@@ -164,8 +189,9 @@ curl -X DELETE http://127.0.0.1:8080/tasks/1234567890
 |---------|--------|
 | HTTP routing | `Web` |
 | JSON envelopes | `API` |
-| Persistent storage | `DB` |
+| Persistent storage | `DB` (byte-list values) |
 | JSON parse/stringify | `JSON` |
+| Byte encoding | `Binary.str_bytes` / `Binary.bytes_str` |
 | Validation | `API.missing_fields`, `API.require` |
 | Error handling | `API.errors()` middleware |
 | Path parameters | `API.path_param(req, name)` |

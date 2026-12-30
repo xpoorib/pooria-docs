@@ -474,6 +474,85 @@ Carol: B
 
 ---
 
+---
+
+## Chapter 11: Frameworks, Step by Step
+
+POORIA is not just a language — it is a whole ecosystem of **frameworks**. A
+framework is a library of POORIA modules (and usually a native runtime) that lets
+you build a specific kind of application. Here is a quick taste of each; the
+full [Frameworks section](/frameworks/) documents all of them.
+
+### Web: a simple server
+
+```pooria
+use Web.
+
+let app be Web.app().
+
+Web.get(app, "/", function(req as Map) as Map
+  return Web.html("<h1>Hello from POORIA!</h1>").
+end).
+
+Web.serve(app, "127.0.0.1", 8080).
+```
+
+### UI: a button
+
+```pooria
+use ui.
+
+let app be ui.app("Hello", 480, 320).
+let body as Int be ui.view(app, {"kind": "vbox", "props": {"padding": 16.0}}).
+let lbl as Int be ui.view(body, {"kind": "label", "props": {"text": "Hello!"}}).
+let btn as Int be ui.view(body, {"kind": "button", "props": {"text": "Click me"}}).
+ui.on(btn, "click", function(ev as Map[Any, Any]) as Void
+  ui.set_prop(lbl, "text", "Clicked!").
+end).
+ui.run(app).
+```
+
+### GPU: multiply two matrices
+
+```pooria
+use GPU.
+use GPUMatrix.
+
+let gpu be GPU.open().
+let a be GPUMatrix.random(gpu, 512, 512, 1, -1.0, 1.0).
+let b be GPUMatrix.random(gpu, 512, 512, 2, -1.0, 1.0).
+let c be GPUMatrix.multiply(a, b).
+print(GPU.greatest(c.data)).
+GPU.close(gpu).
+```
+
+### Game: draw a rectangle
+
+```pooria
+use Game.
+use Draw.
+
+Game.open("demo", 640, 480).
+
+function update(dt as Num) as Void
+  # game logic based on delta time
+end.
+
+function draw() as Void
+  Draw.clear(0x191928FF).        # dark blue (RRGGBBAA)
+  Draw.rect(100.0, 100.0, 200.0, 120.0, 0x3399FFFF).   # blue
+end.
+
+Game.run(update, draw).
+Game.close().
+```
+
+> Each framework ships its **own build of the `por` toolchain** (e.g.
+> `bin/por-pui`, `bin/por-gpu`). Build the framework you need and use its binary
+> to compile and run your program. Details are on each framework's page.
+
+---
+
 ## Course Summary
 
 | Concept | Syntax |

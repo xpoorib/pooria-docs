@@ -54,7 +54,7 @@ Numeric helper functions. All trigonometric functions use radians. `log` is the 
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
-| `Math.sign` | `(x as Int) as Int` | Returns -1, 0, or 1 |
+| `Math.sign` | `(x as Num) as Int` | Returns -1, 0, or 1 |
 
 ## Examples
 

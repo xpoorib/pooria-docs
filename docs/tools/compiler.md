@@ -102,7 +102,7 @@ Three verification phases:
 
 1. **Linear decode + bounds**: instruction structure, operand bounds (slots, constants, protos, modules, captures)
 2. **Jump boundaries**: all jump targets land on instruction boundaries
-3. **Stack-depth dataflow**: stack depth agreement at merge points, no underflow, no fall-off-end, under a 16,384-value stack cap
+3. **Stack-depth dataflow**: stack depth agreement at merge points, no underflow, no fall-off-end, under a 16,384 stack-depth limit (the verifier's check, distinct from the runtime operand stack)
 
 Nothing executes unverified.
 
@@ -116,7 +116,7 @@ Nothing executes unverified.
 
 ### Stack Machine
 
-- One operand stack (16,384 values max)
+- One operand stack (1,048,576 values max — `1 << 20`)
 - Call frames holding local variable slots
 - Closures with captured cells
 - Per-frame error handler stacks

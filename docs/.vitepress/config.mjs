@@ -159,12 +159,32 @@ export default defineConfig({
       label: 'English',
       lang: 'en',
       link: '/',
+      themeConfig: {
+        nav: [
+          { text: 'Guide', link: '/guide/' },
+          { text: 'Reference', link: '/reference/' },
+          { text: 'Standard Library', link: '/stdlib/' },
+          { text: 'Frameworks', link: '/frameworks/' },
+          { text: 'Tools', link: '/tools/cli' },
+          { text: 'Tutorials', link: '/tutorials/' },
+        ],
+      },
     },
     fa: {
       label: 'فارسی',
       lang: 'fa',
       link: '/fa/',
       dir: 'rtl',
+      themeConfig: {
+        nav: [
+          { text: 'راهنما', link: '/fa/guide/' },
+          { text: 'مرجع', link: '/fa/reference/' },
+          { text: 'کتابخانه استاندارد', link: '/fa/stdlib/' },
+          { text: 'فریم‌ورک‌ها', link: '/fa/frameworks/' },
+          { text: 'ابزارها', link: '/fa/tools/cli' },
+          { text: 'آموزش‌ها', link: '/fa/tutorials/' },
+        ],
+      },
     },
   },
 
@@ -175,6 +195,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/' },
       { text: 'Reference', link: '/reference/' },
       { text: 'Standard Library', link: '/stdlib/' },
+      { text: 'Frameworks', link: '/frameworks/' },
       { text: 'Tools', link: '/tools/cli' },
       { text: 'Tutorials', link: '/tutorials/' },
     ],
@@ -235,6 +256,31 @@ export default defineConfig({
           ],
         },
       ],
+      '/frameworks/': [
+        {
+          text: 'Frameworks',
+          items: [
+            { text: 'Overview', link: '/frameworks/' },
+            { text: 'POORIA Framework', link: '/frameworks/pooria-framework' },
+            { text: 'POORIA Web', link: '/frameworks/pooria-web' },
+            { text: 'POORIA UI', link: '/frameworks/pooria-ui' },
+            { text: 'POORIA GPU', link: '/frameworks/pooria-gpu' },
+            { text: 'POORIA Graphics', link: '/frameworks/pooria-graphics' },
+            { text: 'POORIA Network', link: '/frameworks/pooria-network' },
+            { text: 'POORIA Audio', link: '/frameworks/pooria-audio' },
+            { text: 'POORIA Vision', link: '/frameworks/pooria-vision' },
+            { text: 'POORIA Data', link: '/frameworks/pooria-data' },
+            { text: 'POORIA Game', link: '/frameworks/pooria-game' },
+            { text: 'POORIA Mobile', link: '/frameworks/pooria-mobile' },
+            { text: 'POORIA XR', link: '/frameworks/pooria-xr' },
+            { text: 'POORIA Robotics', link: '/frameworks/pooria-robotics' },
+            { text: 'POORIA OS', link: '/frameworks/pooria-os' },
+            { text: 'POORIA AI', link: '/frameworks/pooria-ai' },
+            { text: 'POORIA Test', link: '/frameworks/pooria-test' },
+            { text: 'POORIA Automation', link: '/frameworks/pooria-automation' },
+          ],
+        },
+      ],
       '/tools/': [
         {
           text: 'Developer Tools',
@@ -291,6 +337,139 @@ export default defineConfig({
           items: [
             { text: 'Changelog', link: '/changelog/' },
             { text: 'Migration Guide', link: '/changelog/migration' },
+          ],
+        },
+      ],
+
+      '/fa/guide/': [
+        {
+          text: 'เริ่มต้นใช้งาน',
+          items: [
+            { text: 'مقداره', link: '/fa/guide/' },
+            { text: ' نصب', link: '/fa/guide/installation' },
+            { text: 'شروع سریع', link: '/fa/guide/quick-start' },
+            { text: 'دوره مقدماتی', link: '/fa/guide/beginner-course' },
+          ],
+        },
+      ],
+      '/fa/reference/': [
+        {
+          text: 'مرجع زبان',
+          items: [
+            { text: 'مرور کلی', link: '/fa/reference/' },
+            { text: 'متغیرها و تایپ‌های داده', link: '/fa/reference/variables' },
+            { text: 'عملگرها و کنترل جریان', link: '/fa/reference/operators' },
+            { text: 'توابع', link: '/fa/reference/functions' },
+            { text: 'ماژول‌ها', link: '/fa/reference/modules' },
+            { text: 'مدیریت خطا', link: '/fa/reference/errors' },
+            { text: 'مدیریت حافظه', link: '/fa/reference/memory' },
+            { text: 'گرامر (EBNF)', link: '/fa/reference/grammar' },
+          ],
+        },
+      ],
+      '/fa/stdlib/': [
+        {
+          text: 'کتابخانه استاندارد',
+          items: [
+            { text: 'مرور کلی', link: '/fa/stdlib/' },
+            { text: 'پرلود', link: '/fa/stdlib/prelude' },
+            { text: 'Math', link: '/fa/stdlib/math' },
+            { text: 'Strings', link: '/fa/stdlib/strings' },
+            { text: 'Collections', link: '/fa/stdlib/collections' },
+            { text: 'IO', link: '/fa/stdlib/io' },
+            { text: 'Files', link: '/fa/stdlib/files' },
+            { text: 'Time', link: '/fa/stdlib/time' },
+            { text: 'Conversion', link: '/fa/stdlib/conversion' },
+            { text: 'JSON', link: '/fa/stdlib/json' },
+            { text: 'Binary', link: '/fa/stdlib/binary' },
+            { text: 'Encoding', link: '/fa/stdlib/encoding' },
+            { text: 'Net', link: '/fa/stdlib/net' },
+            { text: 'HTTP', link: '/fa/stdlib/http' },
+          ],
+        },
+        {
+          text: 'بسته برنامه‌ای',
+          items: [
+            { text: 'فریم‌ورک Web', link: '/fa/stdlib/web' },
+            { text: 'لایه API', link: '/fa/stdlib/api' },
+            { text: 'دیتابیس', link: '/fa/stdlib/db' },
+          ],
+        },
+      ],
+      '/fa/frameworks/': [
+        {
+          text: 'فریم‌ورک‌ها',
+          items: [
+            { text: 'مرور کلی', link: '/fa/frameworks/' },
+            { text: 'POORIA Framework', link: '/fa/frameworks/pooria-framework' },
+            { text: 'POORIA Web', link: '/fa/frameworks/pooria-web' },
+            { text: 'POORIA UI', link: '/fa/frameworks/pooria-ui' },
+            { text: 'POORIA GPU', link: '/fa/frameworks/pooria-gpu' },
+            { text: 'POORIA Graphics', link: '/fa/frameworks/pooria-graphics' },
+            { text: 'POORIA Network', link: '/fa/frameworks/pooria-network' },
+            { text: 'POORIA Audio', link: '/fa/frameworks/pooria-audio' },
+            { text: 'POORIA Vision', link: '/fa/frameworks/pooria-vision' },
+            { text: 'POORIA Data', link: '/fa/frameworks/pooria-data' },
+            { text: 'POORIA Game', link: '/fa/frameworks/pooria-game' },
+            { text: 'POORIA Mobile', link: '/fa/frameworks/pooria-mobile' },
+            { text: 'POORIA XR', link: '/fa/frameworks/pooria-xr' },
+            { text: 'POORIA Robotics', link: '/fa/frameworks/pooria-robotics' },
+            { text: 'POORIA OS', link: '/fa/frameworks/pooria-os' },
+            { text: 'POORIA AI', link: '/fa/frameworks/pooria-ai' },
+            { text: 'POORIA Test', link: '/fa/frameworks/pooria-test' },
+            { text: 'POORIA Automation', link: '/fa/frameworks/pooria-automation' },
+          ],
+        },
+      ],
+      '/fa/tools/': [
+        {
+          text: 'ابزارهای توسعه',
+          items: [
+            { text: 'مرجع CLI', link: '/fa/tools/cli' },
+            { text: 'مدیریت بسته', link: '/fa/tools/package-manager' },
+            { text: 'کامپایل‌ر و VM', link: '/fa/tools/compiler' },
+            { text: 'Debugger و LSP', link: '/fa/tools/debugger' },
+            { text: 'افکن VS Code', link: '/fa/tools/vscode' },
+            { text: 'REPL', link: '/fa/tools/repl' },
+          ],
+        },
+      ],
+      '/fa/tutorials/': [
+        {
+          text: 'آموزش‌ها',
+          items: [
+            { text: 'مرور کلی', link: '/fa/tutorials/' },
+            { text: 'فیز‌بوز', link: '/fa/tutorials/fizzbuzz' },
+            { text: 'شمار کلمات', link: '/fa/tutorials/wordcount' },
+            { text: 'محاسبات آماری', link: '/fa/tutorials/stats' },
+            { text: 'سرور وب', link: '/fa/tutorials/web-server' },
+            { text: 'API CRUD JSON', link: '/fa/tutorials/api-crud' },
+          ],
+        },
+      ],
+      '/fa/faq/': [
+        {
+          text: 'راهنمایی',
+          items: [
+            { text: 'پرسش‌های پرتکرار', link: '/fa/faq/' },
+            { text: 'رفع خطا', link: '/fa/faq/troubleshooting' },
+          ],
+        },
+      ],
+      '/fa/community/': [
+        {
+          text: 'جامعه',
+          items: [
+            { text: 'مشارکت', link: '/fa/community/contributing' },
+          ],
+        },
+      ],
+      '/fa/changelog/': [
+        {
+          text: 'نسخه‌ها',
+          items: [
+            { text: 'گزارش تغییرات', link: '/fa/changelog/' },
+            { text: 'راهنمای جابه‌جایی', link: '/fa/changelog/migration' },
           ],
         },
       ],

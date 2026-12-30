@@ -15,7 +15,7 @@ use Web.
 
 let app be Web.app().
 Web.get(app, "/", function(req as Map) as Map
-  return Web.response_text("Hello, POORIA!").
+  return Web.text("Hello, POORIA!").
 end).
 Web.serve(app, "127.0.0.1", 8080).
 ```
@@ -53,15 +53,21 @@ Web.del(app, "/users/:id", handler).
 
 | Function | Description |
 |----------|-------------|
-| `Web.response_text(body)` | 200 text/plain |
-| `Web.response_html(body)` | 200 text/html |
-| `Web.response_json(value)` | 200 application/json |
-| `Web.response_redirect(url)` | 302 redirect |
-| `Web.response_not_found()` | 404 |
-| `Web.response_bad_request(msg)` | 400 |
-| `Web.response_internal_error(msg)` | 500 |
-| `Web.response_add_header(resp, name, value)` | Add header to response |
+| `Web.text(body)` | 200 `text/plain` |
+| `Web.html(body)` | 200 `text/html` |
+| `Web.json(status, value)` | `application/json` with the given status |
+| `Web.redirect(location)` | 302 redirect |
+| `Web.not_found()` | 404 |
+| `Web.bad_request(msg)` | 400 |
+| `Web.internal_error(msg)` | 500 |
+| `Web.add_header(resp, name, value)` | Add a header to a response |
 | `Web.cors(origin)` | CORS middleware factory |
+
+::: warning `Web.json` takes a status code
+`Web.json(status, value)` takes **two** arguments — a status code and the value
+to serialize. The common `Web.json(value)` form shown in many examples is
+**incorrect**; always pass the status explicitly (e.g. `Web.json(200, value)`).
+:::
 
 Handlers **MUST** return a response map: `{"status": Int, "headers": Map, "body": Text}`. Anything else becomes a 500.
 
@@ -134,17 +140,17 @@ Web.middleware(app, Web.cors("*")).
 
 # Routes
 Web.get(app, "/", function(req as Map) as Map
-  return Web.response_json({"message": "Welcome to POORIA"}).
+  return Web.json(200, {"message": "Welcome to POORIA"}).
 end).
 
 Web.get(app, "/users/:id", function(req as Map) as Map
   let id be req["params"]["id"].
-  return Web.response_json({"id": id, "name": "User " + id}).
+  return Web.json(200, {"id": id, "name": "User " + id}).
 end).
 
 Web.post(app, "/users", function(req as Map) as Map
   let data be JSON.parse(req["body"]).
-  return Web.response_json({"created": true, "data": data}).
+  return Web.json(201, {"created": true, "data": data}).
 end).
 
 # Static files
