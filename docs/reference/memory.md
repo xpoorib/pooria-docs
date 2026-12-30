@@ -71,7 +71,7 @@ The GC only collects unreachable objects. If you hold a reference, the object st
 
 ### Overflow Guards
 
-The VM stack is capped at **16,384 values**. Exceeding this limit raises a catchable `Error` rather than corrupting memory.
+The VM operand stack is capped at **1,048,576 values** (`1 << 20`). Exceeding this limit raises a catchable `Error` (`operand stack overflow`) rather than corrupting memory. (The separate **16,384** limit is the bytecode *verifier's* stack-depth agreement check during loading, not the runtime operand stack cap — see [Compiler & VM](/tools/compiler).)
 
 ### Depth Limits
 

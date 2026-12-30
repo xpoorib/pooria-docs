@@ -32,7 +32,7 @@ Notice:
 - Statements end with `.`
 - Blocks use `then`...`end` and `do`...`end`
 - There is no `=` — values are given with `let x be 1.` and changed with `set x to 2.`
-- The prelude exposes exactly seven names: `print`, `input`, `len`, `type_of`, `to_text`, `to_int`, `to_num`
+- The prelude exposes exactly eight names: `print`, `input`, `len`, `type_of`, `to_text`, `to_int`, `to_num`, `assert`
 
 ## Key Features
 

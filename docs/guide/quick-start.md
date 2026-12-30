@@ -8,7 +8,8 @@ Make sure you've [built POORIA from source](/guide/installation) and have the `p
 
 ## Hello World
 
-Create a file called `hello.por`:
+Create a file called `hello.pooria` (or `hello.por` — both extensions work;
+`.pooria` is the canonical one and is tried first when importing):
 
 ```pooria
 print("hello, POORIA").
@@ -17,7 +18,7 @@ print("hello, POORIA").
 Run it:
 
 ```bash
-./por run hello.por
+./por run hello.pooria
 ```
 
 Output:
@@ -104,7 +105,7 @@ end
 
 ## The Prelude
 
-Seven names are available in every program without importing anything:
+Eight names are available in every program without importing anything:
 
 | Name | Signature | Purpose |
 |------|-----------|---------|
