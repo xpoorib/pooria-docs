@@ -39,7 +39,7 @@ Parse and serialize JSON. The reader/writer is depth-limited, strict, and fuzz-t
 | `Num` | Number |
 | `Text` | String |
 | `List` | Array |
-| `Map` | Object |
+| `Map[Any, Any]` | Object |
 | Record | Object (field names as keys) |
 
 Functions, errors, modules, and iterators are **not** representable.
@@ -49,7 +49,7 @@ Functions, errors, modules, and iterators are **not** representable.
 - Nesting deeper than **64 levels** is rejected.
 - Invalid input raises a catchable `fault` with kind `"json"`.
 - Compact output, no trailing newline.
-- Map keys are rendered as text (`Text` as-is; `Int`, `Bool`, `Nil`, `Num` in their JSON spelling).
+- Map[Any, Any] keys are rendered as text (`Text` as-is; `Int`, `Bool`, `Nil`, `Num` in their JSON spelling).
 
 ## Dynamic Access
 

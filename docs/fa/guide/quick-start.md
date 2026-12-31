@@ -110,7 +110,7 @@ end
 |------|-------|--------|
 | `print` | `print(v as Any) as Void` | نوشتن مقدار به stdout + خط جدید |
 | `input` | `input(prompt as Text) as Text` | خواندن یک خط از stdin |
-| `len` | `len(v as Any) as Int` | طول Text، List یا Map |
+| `len` | `len(v as Any) as Int` | طول Text، List یا Map[Any, Any] |
 | `type_of` | `type_of(v as Any) as Text` | نام تایپ زمان اجرا |
 | `to_text` | `to_text(v as Any) as Text` | چیدمان kanonikal متن |
 | `to_int` | `to_int(v as Text) as Int` | تبدیل متن به عدد صحیح |

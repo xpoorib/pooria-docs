@@ -140,7 +140,7 @@ let bigger be huge + 1.     # runtime error!
 
 # Use Num for large values
 let large as Num be 1e18.
-let result be large + 1.    # OK
+let result be large + 1.0.    # OK
 ```
 
 ### "pooria: uncaught error"

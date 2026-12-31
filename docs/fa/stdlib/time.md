@@ -14,11 +14,11 @@ use Time.
 | `Time.clock` | `() as Num` | ثانیه **مونوتونیک** (برای اندازه‌گیری زمان سپری‌شده) |
 | `Time.elapsed` | `(start as Num) as Num` | ثانیه پس از یک reading `clock()` |
 | `Time.sleep` | `(ms as Int) as Void` | خواب برای N میللی‌ثانیه (مقدار منفی را رد می‌کند) |
-| `Time.date` | `() as Map` | زمان محلی به عنوان مپ |
+| `Time.date` | `() as Map[Any, Any]` | زمان محلی به عنوان مپ |
 
 ## مپ `date()`
 
-`Time.date()` یک `Map` با این کلیدها برمی‌گرداند:
+`Time.date()` یک `Map[Any, Any]` با این کلیدها برمی‌گرداند:
 
 | کلید | تایپ | توضیح |
 |-------|------|--------|

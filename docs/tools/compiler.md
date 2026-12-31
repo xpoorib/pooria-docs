@@ -147,7 +147,7 @@ Nothing executes unverified.
 Tagged 16-byte `Value` structs:
 
 - **Inline**: `Nil`, `Bool`, `Int`, `Num` (scalar + type tag)
-- **Heap objects**: `Text`, `List`, `Map`, `Record`, `Closure`, `Cell`, `Module`, `Error`, `Iterator`
+- **Heap objects**: `Text`, `List`, `Map[Any, Any]`, `Record`, `Closure`, `Cell`, `Module`, `Error`, `Iterator`
 
 ## Garbage Collector (`src/gc.c`)
 

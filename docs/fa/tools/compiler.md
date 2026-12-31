@@ -147,7 +147,7 @@ AST → IR → بایت‌کد. مدیریت می‌کند:
 ساختارهای `Value` تگ‌گذاری‌شده ۱۶ بایت:
 
 - **inline:** `Nil`, `Bool`, `Int`, `Num` (اسکالر + تگ تایپ)
-- **اشیاء هيپ:** `Text`, `List`, `Map`, `Record`, `Closure`, `Cell`, `Module`, `Error`, `Iterator`
+- **اشیاء هيپ:** `Text`, `List`, `Map[Any, Any]`, `Record`, `Closure`, `Cell`, `Module`, `Error`, `Iterator`
 
 ## گردش‌سنج (`src/gc.c`)
 

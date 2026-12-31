@@ -41,7 +41,7 @@ len(v as Any) as Int
 طول را برمی‌گرداند:
 - **Text** — تعداد کدپوینت (نه بایت)
 - **List** — تعداد عضوها
-- **Map** — تعداد جفت کلید-مقدار
+- **Map[Any, Any]** — تعداد جفت کلید-مقدار
 
 ```pooria
 print(to_text(len("hello"))).      # 5
@@ -64,7 +64,7 @@ print(type_of("hi")).        # Text
 print(type_of(true)).        # Bool
 print(type_of(nil)).         # Nil
 print(type_of([1])).         # List
-print(type_of({"a":1})).     # Map
+print(type_of({"a":1})).     # Map[Any, Any]
 print(type_of(print)).       # Func
 ```
 

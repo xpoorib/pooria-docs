@@ -487,7 +487,7 @@ use Web.
 
 let app be Web.app().
 
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.html("<h1>Hello from POORIA!</h1>").
 end).
 

@@ -12,7 +12,7 @@ use Web.
 use Web.
 
 let app be Web.app().
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.text("Hello, POORIA!").
 end).
 Web.serve(app, "127.0.0.1", 8080).
@@ -20,7 +20,7 @@ Web.serve(app, "127.0.0.1", 8080).
 
 ## رکورد درخواست
 
- handlerها یک `Map` با این فیلدها می‌گیرند:
+ handlerها یک `Map[Any, Any]` با این فیلدها می‌گیرند:
 
 | فیلد | تایپ | توضیح |
 |-------|------|--------|
@@ -41,7 +41,7 @@ Web.patch(app, "/users/:id", handler).
 Web.del(app, "/users/:id", handler).
 ```
 
-- بخش‌های `:name` به `req["params"]` ضبط می‌شوند
+- بخش‌های `:name` به `req.params` ضبط می‌شوند
 - صفر در انتهای مسیر نادیده گرفته می‌شود
 - مسیرها بر اساس ترتیب ثبت تطبیق می‌دهند
 - روش اشتباه روی مسیر تطبیق‌شونده → **۴۰۵** با header `Allow`
@@ -67,13 +67,13 @@ Web.del(app, "/users/:id", handler).
 **مشتق** است؛ همیشه وضعیت را صریح بفرستید (مثلاً `Web.json(200, value)`).
 :::
 
-handlerها **باید** یک مپ پاسخ برگردانند: `{"status": Int, "headers": Map, "body": Text}`. هر چیز دیگر، 500 می‌شود.
+handlerها **باید** یک مپ پاسخ برگردانند: `{"status": Int, "headers": Map[Any, Any], "body": Text}`. هر چیز دیگر، 500 می‌شود.
 
 ## middleware
 
 ```pooria
-Web.middleware(app, function(req as Map, next as Func) as Map
-  print(req["method"] + " " + req["path"]).
+Web.middleware(app, function(req as Request, next as Func) as Map[Any, Any]
+  print(req.method + " " + req.path).
   let resp be next(req).
   return resp.
 end).
@@ -128,8 +128,8 @@ use JSON.
 let app be Web.app().
 
 # پادکست‌ر لاگ
-Web.middleware(app, function(req as Map, next as Func) as Map
-  print(req["method"] + " " + req["path"]).
+Web.middleware(app, function(req as Request, next as Func) as Map[Any, Any]
+  print(req.method + " " + req.path).
   return next(req).
 end).
 
@@ -137,17 +137,17 @@ end).
 Web.middleware(app, Web.cors("*")).
 
 # مسیرها
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.json(200, {"message": "Welcome to POORIA"}).
 end).
 
-Web.get(app, "/users/:id", function(req as Map) as Map
-  let id be req["params"]["id"].
+Web.get(app, "/users/:id", function(req as Request) as Map[Any, Any]
+  let id be req.params["id"].
   return Web.json(200, {"id": id, "name": "User " + id}).
 end).
 
-Web.post(app, "/users", function(req as Map) as Map
-  let data be JSON.parse(req["body"]).
+Web.post(app, "/users", function(req as Request) as Map[Any, Any]
+  let data be JSON.parse(req.body).
   return Web.json(201, {"created": true, "data": data}).
 end).
 

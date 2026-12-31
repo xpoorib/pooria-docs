@@ -27,7 +27,7 @@ use Web.
 use API.
 use JSON.
 
-function handle_create_user(req as Map) as Map
+function handle_create_user(req as Map[Any, Any]) as Map[Any, Any]
   let body be API.body_object(req).
   let missing be API.missing_fields(body, ["name", "email"]).
   if len(missing) > 0 then

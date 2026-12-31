@@ -27,7 +27,7 @@ features:
     details: Web framework, REST API layer, and persistent database — a complete web service runs in POORIA alone.
   - icon: 🔒
     title: Static Types + Dynamic Escape
-    details: Int, Num, Bool, Text, List, Map, records, generics. The Any type provides a dynamic escape hatch when needed.
+    details: Int, Num, Bool, Text, List, Map[Any, Any], records, generics. The Any type provides a dynamic escape hatch when needed.
   - icon: 📝
     title: English-Sentence Syntax
     details: Statements read as sentences ending with periods. Blocks use then/do...end. No = operator — use let...be and set...to.

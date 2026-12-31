@@ -140,7 +140,7 @@ print(names[0]).       # Alice
 print(to_text(len(numbers))).  # 5
 ```
 
-### Maps
+### Map[Any, Any]s
 
 ```pooria
 let ages be {"Alice": 30, "Bob": 25}.
@@ -490,7 +490,7 @@ use Web.
 
 let app be Web.app().
 
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.html("<h1>Hello from POORIA!</h1>").
 end).
 

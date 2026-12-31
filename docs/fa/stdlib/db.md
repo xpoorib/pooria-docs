@@ -48,8 +48,9 @@ let db be DB.open("mydata").
 ```pooria
 let result be DB.get(db, "user:1").
 if result[0] == 1 then
-  # result[1] لیست بایت ذخیره‌شده (List[Int]) است
-  let text be Binary.bytes_str(result[1]).
+  # result[1] لیست بایت ذخیره‌شده است؛ ابتدا آن را narrow کنید
+  let bytes be Conversion.expect_list(result[1]).
+  let text be Binary.bytes_str(bytes).
   print(text).
 else
   print("key not found").
@@ -73,7 +74,8 @@ DB.put(db, "user:1", Binary.str_bytes(record)).
 ```pooria
 let result be DB.get(db, "user:1").
 if result[0] == 1 then
-  let text be Binary.bytes_str(result[1]).
+  let bytes be Conversion.expect_list(result[1]).
+  let text be Binary.bytes_str(bytes).
   let data be JSON.parse(text).
   print(data["name"]).
 end
@@ -129,18 +131,20 @@ DB.rollback(db).
 use DB.
 use JSON.
 use Binary.
+use Conversion.
 
 # باز کردن دیتابیس
 let db be DB.open("users").
 
-# ذخیره رکوردها (DB.put یک لیست بایت می‌گیرد)
+# ذخیره رکوردها (DB.put لیست بایت می‌گیرد)
 DB.put(db, "user:1", Binary.str_bytes("{\"name\": \"Alice\", \"age\": 30}")).
 DB.put(db, "user:2", Binary.str_bytes("{\"name\": \"Bob\", \"age\": 25}")).
 
 # خواندن دوباره
 let result be DB.get(db, "user:1").
 if result[0] == 1 then
-  let text be Binary.bytes_str(result[1]).
+  let bytes be Conversion.expect_list(result[1]).
+  let text be Binary.bytes_str(bytes).
   print(JSON.parse(text)["name"]).    # Alice
 end
 
@@ -172,23 +176,25 @@ use API.
 use DB.
 use JSON.
 use Binary.
+use Conversion.
 
 let app be Web.app().
 let db be DB.open("api-data").
 
 Web.middleware(app, API.errors()).
 
-Web.get(app, "/data/:key", function(req as Map) as Map
+Web.get(app, "/data/:key", function(req as Request) as Map[Any, Any]
   let key be API.path_param(req, "key").
   let result be DB.get(db, key).
   if result[0] == 0 then
     return API.not_found("Key not found").
   end
-  let text be Binary.bytes_str(result[1]).
+  let bytes be Conversion.expect_list(result[1]).
+  let text be Binary.bytes_str(bytes).
   return API.ok({"key": key, "value": JSON.parse(text)}).
 end).
 
-Web.put(app, "/data/:key", function(req as Map) as Map
+Web.put(app, "/data/:key", function(req as Request) as Map[Any, Any]
   let key be API.path_param(req, "key").
   let body be API.body_json(req).
   DB.put(db, key, Binary.str_bytes(JSON.stringify(body))).

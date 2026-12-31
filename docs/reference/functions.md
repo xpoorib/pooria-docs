@@ -150,7 +150,7 @@ Seven functions are always available without any `use` statement:
 ```pooria
 print(v as Any) as Void          # write to stdout + newline
 input(prompt as Text) as Text    # read a line from stdin
-len(v as Any) as Int             # length of Text, List, or Map
+len(v as Any) as Int             # length of Text, List, or Map[Any, Any]
 type_of(v as Any) as Text        # runtime type name
 to_text(v as Any) as Text        # canonical string formatting
 to_int(v as Text) as Int         # parse text → Int (raises on bad input)

@@ -95,7 +95,7 @@ x + y * 2 < limit    # == (x + (y * 2)) < limit
 let items be [10, 20, 30].
 print(to_text(items[0])).      # 10
 
-# Map indexing
+# Map[Any, Any] indexing
 let data be {"key": "value"}.
 print(data["key"]).             # value
 
@@ -251,5 +251,5 @@ Expressions evaluate strictly **left to right** (unless short-circuiting applies
 - Indexing `e[i]`: `e`, then `i`
 - Member access `e.f`: `e`
 - List literals: elements left to right
-- Map literals: each key then its value, pairs left to right
+- Map[Any, Any] literals: each key then its value, pairs left to right
 - Record literals: field values evaluated in **declaration order** of the type, not source order

@@ -10,7 +10,7 @@ POORIA ships with **15 standard library modules** embedded at build time from `l
 |--------|--------|-------------|
 | **[Math](/stdlib/math)** | `use Math.` | Numeric functions: sqrt, trig, rounding, min/max |
 | **[Strings](/stdlib/strings)** | `use Strings.` | Text manipulation: find, replace, split, case |
-| **[Collections](/stdlib/collections)** | `use Collections.` | List/Map operations: sort, map, filter, reduce |
+| **[Collections](/stdlib/collections)** | `use Collections.` | List/Map[Any, Any] operations: sort, map, filter, reduce |
 | **[IO](/stdlib/io)** | `use IO.` | Console I/O: line(), die() |
 | **[Files](/stdlib/files)** | `use Files.` | Filesystem: read, write, directories, locks, env |
 | **[Time](/stdlib/time)** | `use Time.` | Clocks: now, clock, sleep, date |
@@ -46,7 +46,7 @@ These eight functions require no `use` statement:
 ```pooria
 print(v as Any) as Void              # stdout + newline
 input(prompt as Text) as Text        # stdin line
-len(v as Any) as Int                 # Text codepoints, List items, Map entries
+len(v as Any) as Int                 # Text codepoints, List items, Map[Any, Any] entries
 type_of(v as Any) as Text            # runtime type name
 to_text(v as Any) as Text            # canonical formatting
 to_int(v as Text) as Int             # parse (raises on bad input)

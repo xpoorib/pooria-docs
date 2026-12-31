@@ -39,7 +39,7 @@ use JSON.
 | `Num` | Number |
 | `Text` | String |
 | `List` | Array |
-| `Map` | Object |
+| `Map[Any, Any]` | Object |
 | رکورد | Object (نام‌های فیلد به عنوان کلید) |
 
 توابع، خطاهای، ماژول‌ها و گمانه‌شونده‌ها **نماینده‌شده نیستند**.

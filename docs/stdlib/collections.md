@@ -4,7 +4,7 @@
 use Collections.
 ```
 
-Operations over `List` and `Map` values, including higher-order functions.
+Operations over `List` and `Map[Any, Any]` values, including higher-order functions.
 
 ## List Operations
 
@@ -95,7 +95,7 @@ end).
 # true
 ```
 
-## Map Operations
+## Map[Any, Any] Operations
 
 | Function | Signature | Description |
 |----------|-----------|-------------|

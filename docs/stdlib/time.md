@@ -14,11 +14,11 @@ Clock, date, and timing functions.
 | `Time.clock` | `() as Num` | **Monotonic** seconds (for measuring elapsed time) |
 | `Time.elapsed` | `(start as Num) as Num` | Seconds since a `clock()` reading |
 | `Time.sleep` | `(ms as Int) as Void` | Sleep for N milliseconds (rejects negative values) |
-| `Time.date` | `() as Map` | Local time as a map |
+| `Time.date` | `() as Map[Any, Any]` | Local time as a map |
 
-## date() Map
+## date() Map[Any, Any]
 
-`Time.date()` returns a `Map` with these keys:
+`Time.date()` returns a `Map[Any, Any]` with these keys:
 
 | Key | Type | Description |
 |-----|------|-------------|
