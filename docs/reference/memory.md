@@ -21,7 +21,7 @@ Values in POORIA are either **immutable scalars** or **references**:
 |------|-------------|
 | `Text` | Immutable UTF-8 string |
 | `List` | Dynamic array |
-| `Map` | Hash map |
+| `Map[Any, Any]` | Hash map |
 | Record | User-defined struct |
 | `Function`/Closure | Function value with captured cells |
 | `Cell` | Boxed mutable reference (for closure captures) |

@@ -47,7 +47,7 @@ JSON REST envelope and validation helpers built on top of the [Web](/stdlib/web)
 | Function | Description |
 |----------|-------------|
 | `API.body_json(req)` | Parse body as JSON (`""` → `{}`; bad JSON faults with kind `"json"`) |
-| `API.body_object(req)` | Body as Map (non-object raises `"API: ..."`) |
+| `API.body_object(req)` | Body as Map[Any, Any] (non-object raises `"API: ..."`) |
 | `API.body_array(req)` | Body as List (non-array raises `"API: ..."`) |
 | `API.path_param(req, name)` | Get path parameter (missing raises `"API: ..."`) |
 | `API.query_int(req, name, fallback)` | Parse query int (missing/invalid → fallback) |
@@ -76,6 +76,7 @@ Register **first** among middleware. Converts:
 use Web.
 use API.
 use JSON.
+use Collections.
 
 let app be Web.app().
 
@@ -85,12 +86,12 @@ Web.middleware(app, API.errors()).
 let store as Map[Text, Any] be {}.
 
 # List all items
-Web.get(app, "/items", function(req as Map) as Map
+Web.get(app, "/items", function(req as Request) as Map[Any, Any]
   return API.ok(store).
 end).
 
 # Create item
-Web.post(app, "/items", function(req as Map) as Map
+Web.post(app, "/items", function(req as Request) as Map[Any, Any]
   let body be API.body_object(req).
   let missing be API.missing_fields(body, ["name"]).
   if len(missing) > 0 then
@@ -102,7 +103,7 @@ Web.post(app, "/items", function(req as Map) as Map
 end).
 
 # Get item by ID
-Web.get(app, "/items/:id", function(req as Map) as Map
+Web.get(app, "/items/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   if not Collections.has(store, id) then
     return API.not_found("Item not found").

@@ -106,14 +106,14 @@ Strings are immutable UTF-8 sequences. They may span multiple lines.
 []                     # List[Any]
 ```
 
-### Map Literals
+### Map[Any, Any] Literals
 
 ```pooria
 {"a": 1, "b": 2}      # Map[Text, Int]
 {1: "one", 2: "two"}  # Map[Int, Text]
 ```
 
-Map keys must be hashable: `Text`, `Int`, `Bool`, or `Nil`.
+Map[Any, Any] keys must be hashable: `Text`, `Int`, `Bool`, or `Nil`.
 
 ### Record Types
 

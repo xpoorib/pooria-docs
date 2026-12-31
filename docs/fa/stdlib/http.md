@@ -10,11 +10,11 @@ use HTTP.
 
 | تابع | امضا | توضیح |
 |-------|-------|--------|
-| `HTTP.http_request` | `(method, url, headers, body, timeout_ms) as Map` | درخواست کامل |
-| `HTTP.get` | `(url as Text) as Map` | درخواست GET |
-| `HTTP.post` | `(url as Text, body as Text) as Map` | درخواست POST |
-| `HTTP.put` | `(url as Text, body as Text) as Map` | درخواست PUT |
-| `HTTP.delete` | `(url as Text) as Map` | درخواست DELETE |
+| `HTTP.http_request` | `(method, url, headers, body, timeout_ms) as Map[Any, Any]` | درخواست کامل |
+| `HTTP.get` | `(url as Text) as Map[Any, Any]` | درخواست GET |
+| `HTTP.post` | `(url as Text, body as Text) as Map[Any, Any]` | درخواست POST |
+| `HTTP.put` | `(url as Text, body as Text) as Map[Any, Any]` | درخواست PUT |
+| `HTTP.delete` | `(url as Text) as Map[Any, Any]` | درخواست DELETE |
 
 ## مپ پاسخ
 
@@ -51,10 +51,11 @@ use HTTP.
 ```pooria
 use HTTP.
 use JSON.
+use Conversion.
 
 let resp be HTTP.get("https://api.example.com/data").
-let status be resp["status"].
-let body be resp["body"].
+let status be Conversion.expect_int(resp["status"]).
+let body be Conversion.expect_text(resp["body"]).
 
 print("Status: " + to_text(status)).
 if status == 200 then

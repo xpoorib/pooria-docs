@@ -25,7 +25,7 @@ extension در [ساختگاه pooria-language](https://github.com/xpoorib/poori
 extension اضافه‌نشدن فایل‌های `.por` و `.pooria` را تشخیص می‌دهد و highlight سینتکس برای این موارد فراهم می‌کند:
 
 - **کلیدواژه‌ها:** `if`, `then`, `else`, `while`, `do`, `for`, `function`, `let`, `fix`, `use` و غیره
-- **تایپ‌ها:** `Int`, `Num`, `Bool`, `Text`, `List`, `Map`, `Any`, `Void` و غیره
+- **تایپ‌ها:** `Int`, `Num`, `Bool`, `Text`, `List`, `Map[Any, Any]`, `Any`, `Void` و غیره
 - **پرلود:** `print`, `input`, `len`, `type_of`, `to_text`, `to_int`, `to_num`
 - **literalها:** اعداد صحیح (ده‌دهی و hex)، اعداد اعشاری، رشته‌ها، booleanها، nil
 - **توضیحات:** `#` تا پایان خط

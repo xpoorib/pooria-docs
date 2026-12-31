@@ -25,7 +25,7 @@ The extension is available in the [pooria-language repository](https://github.co
 The extension recognizes `.por` and `.pooria` file extensions and provides syntax highlighting for:
 
 - **Keywords**: `if`, `then`, `else`, `while`, `do`, `for`, `function`, `let`, `fix`, `use`, etc.
-- **Types**: `Int`, `Num`, `Bool`, `Text`, `List`, `Map`, `Any`, `Void`, etc.
+- **Types**: `Int`, `Num`, `Bool`, `Text`, `List`, `Map[Any, Any]`, `Any`, `Void`, etc.
 - **Prelude**: `print`, `input`, `len`, `type_of`, `to_text`, `to_int`, `to_num`
 - **Literals**: integers (decimal and hex), floats, strings, booleans, nil
 - **Comments**: `#` to end of line

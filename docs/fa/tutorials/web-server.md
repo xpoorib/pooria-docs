@@ -9,7 +9,7 @@ use Web.
 
 let app be Web.app().
 
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.html("<h1>Hello from POORIA!</h1>").
 end).
 
@@ -34,24 +34,24 @@ use JSON.
 let app be Web.app().
 
 # صفحه اصلی
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.html("<h1>POORIA Web Server</h1>").
 end).
 
 # مسیر JSON
-Web.get(app, "/api/status", function(req as Map) as Map
+Web.get(app, "/api/status", function(req as Request) as Map[Any, Any]
   return Web.json(200, {"status": "ok", "version": "0.1.0"}).
 end).
 
 # پارامترهای مسیر
-Web.get(app, "/users/:id", function(req as Map) as Map
-  let id be req["params"]["id"].
+Web.get(app, "/users/:id", function(req as Request) as Map[Any, Any]
+  let id be req.params["id"].
   return Web.json(200, {"id": id, "name": "User " + id}).
 end).
 
 # handler POST
-Web.post(app, "/users", function(req as Map) as Map
-  let data be JSON.parse(req["body"]).
+Web.post(app, "/users", function(req as Request) as Map[Any, Any]
+  let data be JSON.parse(req.body).
   return Web.json(201, {"created": true, "data": data}).
 end).
 
@@ -72,18 +72,18 @@ use Time.
 let app be Web.app().
 
 # پادکست‌ر لاگ
-Web.middleware(app, function(req as Map, next as Func) as Map
+Web.middleware(app, function(req as Request, next as Func) as Map[Any, Any]
   let start be Time.clock().
   let resp be next(req).
   let elapsed be Time.elapsed(start).
-  print(req["method"] + " " + req["path"] + " - " + to_text(elapsed) + "s").
+  print(req.method + " " + req.path + " - " + to_text(elapsed) + "s").
   return resp.
 end).
 
 # پادکست‌ر CORS
 Web.middleware(app, Web.cors("*")).
 
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.text("Hello!").
 end).
 
@@ -100,7 +100,7 @@ let app be Web.app().
 # ارائه فایل‌ها از ./public در /static
 Web.mount_static(app, "/static", "./public").
 
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.html("<h1>Home</h1><img src='/static/logo.png'>").
 end).
 
@@ -114,8 +114,8 @@ use Web.
 
 let app be Web.app().
 
-Web.get(app, "/search", function(req as Map) as Map
-  let q be req["query"]["q"].
+Web.get(app, "/search", function(req as Request) as Map[Any, Any]
+  let q be req.query["q"].
   if q == nil then
     return Web.bad_request("Missing 'q' parameter").
   end
@@ -139,7 +139,7 @@ Web.serve(app, "127.0.0.1", 8080).
 | `Web.bad_request(msg)` | 400 |
 | `Web.internal_error(msg)` | 500 |
 
-handlerها **باید** یک مپ پاسخ برگردانند (`{"status": Int, "headers": Map, "body": Text}`).
+handlerها **باید** یک مپ پاسخ برگردانند (`{"status": Int, "headers": Map[Any, Any], "body": Text}`).
 هر چیز دیگر، 500 می‌شود.
 
 ## نکات کلیدی
@@ -148,8 +148,8 @@ handlerها **باید** یک مپ پاسخ برگردانند (`{"status": Int,
 |--------|----------------|
 | ساخت app | `Web.app()` |
 | اضافه کردن مسیر | `Web.get(app, path, handler)` |
-| پارامتر مسیر | `:name` در مسیر، `req["params"]["name"]` |
-| پارامتر query | `req["query"]["key"]` |
+| پارامتر مسیر | `:name` در مسیر، `req.params["name"]` |
+| پارامتر query | `req.query["key"]` |
 | middleware | `Web.middleware(app, fn)` |
 | پاسخ‌ها | `Web.text` / `Web.html` / `Web.json(status, value)` / `Web.redirect` |
 | شروع سرور | `Web.serve(app, host, port)` |

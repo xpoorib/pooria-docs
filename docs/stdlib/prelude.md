@@ -41,7 +41,7 @@ len(v as Any) as Int
 Returns the length of:
 - **Text** — number of code points (not bytes)
 - **List** — number of elements
-- **Map** — number of key-value pairs
+- **Map[Any, Any]** — number of key-value pairs
 
 ```pooria
 print(to_text(len("hello"))).      # 5
@@ -64,7 +64,7 @@ print(type_of("hi")).        # Text
 print(type_of(true)).        # Bool
 print(type_of(nil)).         # Nil
 print(type_of([1])).         # List
-print(type_of({"a":1})).     # Map
+print(type_of({"a":1})).     # Map[Any, Any]
 print(type_of(print)).       # Func
 ```
 

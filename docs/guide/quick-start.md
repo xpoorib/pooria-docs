@@ -111,7 +111,7 @@ Eight names are available in every program without importing anything:
 |------|-----------|---------|
 | `print` | `print(v as Any) as Void` | Write value to stdout + newline |
 | `input` | `input(prompt as Text) as Text` | Read a line from stdin |
-| `len` | `len(v as Any) as Int` | Length of Text, List, or Map |
+| `len` | `len(v as Any) as Int` | Length of Text, List, or Map[Any, Any] |
 | `type_of` | `type_of(v as Any) as Text` | Runtime type name |
 | `to_text` | `to_text(v as Any) as Text` | Canonical string formatting |
 | `to_int` | `to_int(v as Text) as Int` | Parse text to integer |

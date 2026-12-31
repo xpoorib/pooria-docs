@@ -21,6 +21,7 @@ use JSON.
 use Collections.
 use Binary.
 use Time.
+use Conversion.
 
 # باز کردن دیتابیس
 let db be DB.open("tasks").
@@ -28,39 +29,42 @@ let db be DB.open("tasks").
 # ساخت app
 let app be Web.app().
 
-# پادکست‌ر مدیریت خطا (اول ثبت کنید!)
+# middleware دستیابی خطای (ابتدا ثبت کنید!)
 Web.middleware(app, API.errors()).
 
 # CORS
 Web.middleware(app, Web.cors("*")).
 
 # فهرست همه تسک‌ها
-Web.get(app, "/tasks", function(req as Map) as Map
+Web.get(app, "/tasks", function(req as Request) as Map[Any, Any]
   let keys be DB.keys(db).
   let tasks be [].
   for key in keys do
-    let result be DB.get(db, key).
+    let key_text be Conversion.expect_text(key).
+    let result be DB.get(db, key_text).
     if result[0] == 1 then
-      let text be Binary.bytes_str(result[1]).
-      Collections.push(tasks, {"id": key, "data": JSON.parse(text)}).
+      let bytes be Conversion.expect_list(result[1]).
+      let text be Binary.bytes_str(bytes).
+      Collections.push(tasks, {"id": key_text, "data": JSON.parse(text)}).
     end
   end
   return API.ok(tasks).
 end).
 
 # گرفتن تسک با ID
-Web.get(app, "/tasks/:id", function(req as Map) as Map
+Web.get(app, "/tasks/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   let result be DB.get(db, id).
   if result[0] == 0 then
     return API.not_found("Task not found").
   end
-  let text be Binary.bytes_str(result[1]).
+  let bytes be Conversion.expect_list(result[1]).
+  let text be Binary.bytes_str(bytes).
   return API.ok({"id": id, "data": JSON.parse(text)}).
 end).
 
 # ساخت تسک
-Web.post(app, "/tasks", function(req as Map) as Map
+Web.post(app, "/tasks", function(req as Request) as Map[Any, Any]
   let body be API.body_object(req).
   let missing be API.missing_fields(body, ["title"]).
   if len(missing) > 0 then
@@ -72,7 +76,7 @@ Web.post(app, "/tasks", function(req as Map) as Map
 end).
 
 # بروزرسانی تسک
-Web.put(app, "/tasks/:id", function(req as Map) as Map
+Web.put(app, "/tasks/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   let result be DB.get(db, id).
   if result[0] == 0 then
@@ -84,7 +88,7 @@ Web.put(app, "/tasks/:id", function(req as Map) as Map
 end).
 
 # حذف تسک
-Web.del(app, "/tasks/:id", function(req as Map) as Map
+Web.del(app, "/tasks/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   if DB.delete(db, id) then
     return API.no_content().
@@ -112,14 +116,15 @@ let db be DB.open("tasks").
 `DB` یک ذخیره‌سازی کلید-مقدار روی **لیست‌های بایت** است، نه متن. دو قانون در اینجا مهم است:
 
 - `DB.put(db, key, val)`، `val` را به عنوان یک `List[Int]` از بایت‌ها ذخیره می‌کند. برای ذخیره متن JSON، آن را رمزگذاری کنید: `Binary.str_bytes(JSON.stringify(body))`.
-- `DB.get(db, key)` یک لیست دو عنصری `List[Any]` برمی‌گرداند: `[1, value]` وقتی وجود دارد، `[0, []]` وقتی پنهان است، `[-1, []]` وقتی خراب است. قبل از استفاده از `result[1]`، `result[0]` را بررسی کنید، و با `Binary.bytes_str(result[1])` decod کنید.
+- `DB.get(db, key)` یک لیست دو عنصری `List[Any]` برمی‌گرداند: `[1, value]` وقتی وجود دارد، `[0, []]` وقتی پنهان است، `[-1, []]` وقتی خراب است. قبل از استفاده از `result[1]`، `result[0]` را بررسی کنید، مقدار را با `Conversion.expect_list` narrow کنید، سپس با `Binary.bytes_str` decod کنید.
 
 ```pooria
 let result be DB.get(db, id).
 if result[0] == 0 then
   return API.not_found("Task not found").
 end
-let text be Binary.bytes_str(result[1]).
+let bytes be Conversion.expect_list(result[1]).
+let text be Binary.bytes_str(bytes).
 ```
 
 ### پادکست‌ر خطا
@@ -140,7 +145,7 @@ if len(missing) > 0 then
 end
 ```
 
-`API.body_object` body را تجزیه می‌کند و تضمین می‌کند که یک Map است. `API.missing_fields` فیلدهای الزامی را بررسی می‌کند.
+`API.body_object` body را تجزیه می‌کند و تضمین می‌کند که یک Map[Any, Any] است. `API.missing_fields` فیلدهای الزامی را بررسی می‌کند.
 
 ### پاکت‌های پاسخ
 

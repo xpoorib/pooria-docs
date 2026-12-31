@@ -106,7 +106,7 @@ let num be Conversion.expect_int(data).
 
 ### Are lists and maps mutable?
 
-Yes. Both `List` and `Map` are mutable reference types:
+Yes. Both `List` and `Map[Any, Any]` are mutable reference types:
 
 ```pooria
 let items be [1, 2, 3].

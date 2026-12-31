@@ -46,7 +46,7 @@ POORIA **۱۵ ماژول کتابخانه استاندارد** را در زما�
 ```pooria
 print(v as Any) as Void              # stdout + خط جدید
 input(prompt as Text) as Text        # خط stdin
-len(v as Any) as Int                 # کدپوینت Text، عضو List، جفت Map
+len(v as Any) as Int                 # کدپوینت Text، عضو List، جفت Map[Any, Any]
 type_of(v as Any) as Text            # نام تایپ زمان اجرا
 to_text(v as Any) as Text            # چیدمان kanonikal
 to_int(v as Text) as Int             # تبدیل (در صورت معتبر بودن)

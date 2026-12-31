@@ -78,7 +78,7 @@ print("main started").
 |--------|--------|---------|
 | `Math` | `use Math.` | Numeric functions |
 | `Strings` | `use Strings.` | Text manipulation |
-| `Collections` | `use Collections.` | List/Map operations |
+| `Collections` | `use Collections.` | List/Map[Any, Any] operations |
 | `IO` | `use IO.` | Console I/O |
 | `Files` | `use Files.` | Filesystem operations |
 | `Time` | `use Time.` | Clocks and dates |

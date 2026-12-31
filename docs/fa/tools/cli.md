@@ -28,7 +28,7 @@ por <command> [options] [arguments]
 | `por fmt [--check] <path>` | fmt منبع در جای خود؛ توضیحات حفظ می‌شود |
 | `por lint <path>` | lint فایل‌های منبع |
 | `por doc <path>` | تولید مستندات |
-| `por clean` | تمیز کردن ابزارهای کامپایل |
+| `por clean [directory]` | حذف توکان کامپایل `*.pbc` به‌صورت تو در تو زیر `directory` (پیش‌فرض: فعلی) |
 
 ### REPL
 

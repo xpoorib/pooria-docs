@@ -16,7 +16,7 @@
 
 شمارش کلمات در یک فایل متن. دستکاری رشته، مپ‌ها و مرتب‌سازی را یاد بگیرید.
 
-**مفاهیم:** `Strings.split`, `Map`, `Collections.sort`, I/O فایل
+**مفاهیم:** `Strings.split`, `Map[Any, Any]`, `Collections.sort`, I/O فایل
 
 ---
 

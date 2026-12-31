@@ -14,7 +14,7 @@ An HTTP/1.1 server framework built over `Net` sockets. Build a complete web serv
 use Web.
 
 let app be Web.app().
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.text("Hello, POORIA!").
 end).
 Web.serve(app, "127.0.0.1", 8080).
@@ -22,7 +22,7 @@ Web.serve(app, "127.0.0.1", 8080).
 
 ## Request Record
 
-Handlers receive a `Map` with these fields:
+Handlers receive a `Request` record with these fields:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -43,7 +43,7 @@ Web.patch(app, "/users/:id", handler).
 Web.del(app, "/users/:id", handler).
 ```
 
-- `:name` segments capture into `req["params"]`
+- `:name` segments capture into `req.params`
 - Trailing slashes are ignored
 - Routes match in registration order
 - Wrong method on matching path → **405** with `Allow` header
@@ -69,13 +69,13 @@ to serialize. The common `Web.json(value)` form shown in many examples is
 **incorrect**; always pass the status explicitly (e.g. `Web.json(200, value)`).
 :::
 
-Handlers **MUST** return a response map: `{"status": Int, "headers": Map, "body": Text}`. Anything else becomes a 500.
+Handlers **MUST** return a response map: `{"status": Int, "headers": Map[Any, Any], "body": Text}`. Anything else becomes a 500.
 
 ## Middleware
 
 ```pooria
-Web.middleware(app, function(req as Map, next as Func) as Map
-  print(req["method"] + " " + req["path"]).
+Web.middleware(app, function(req as Request, next as Func) as Map[Any, Any]
+  print(req.method + " " + req.path).
   let resp be next(req).
   return resp.
 end).
@@ -130,8 +130,8 @@ use JSON.
 let app be Web.app().
 
 # Logging middleware
-Web.middleware(app, function(req as Map, next as Func) as Map
-  print(req["method"] + " " + req["path"]).
+Web.middleware(app, function(req as Request, next as Func) as Map[Any, Any]
+  print(req.method + " " + req.path).
   return next(req).
 end).
 
@@ -139,17 +139,17 @@ end).
 Web.middleware(app, Web.cors("*")).
 
 # Routes
-Web.get(app, "/", function(req as Map) as Map
+Web.get(app, "/", function(req as Request) as Map[Any, Any]
   return Web.json(200, {"message": "Welcome to POORIA"}).
 end).
 
-Web.get(app, "/users/:id", function(req as Map) as Map
-  let id be req["params"]["id"].
+Web.get(app, "/users/:id", function(req as Request) as Map[Any, Any]
+  let id be req.params["id"].
   return Web.json(200, {"id": id, "name": "User " + id}).
 end).
 
-Web.post(app, "/users", function(req as Map) as Map
-  let data be JSON.parse(req["body"]).
+Web.post(app, "/users", function(req as Request) as Map[Any, Any]
+  let data be JSON.parse(req.body).
   return Web.json(201, {"created": true, "data": data}).
 end).
 

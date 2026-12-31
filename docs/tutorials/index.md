@@ -16,7 +16,7 @@ The classic programming exercise. Learn control flow, loops, and modulo arithmet
 
 Count words in a text file. Learn string manipulation, maps, and sorting.
 
-**Concepts:** `Strings.split`, `Map`, `Collections.sort`, file I/O
+**Concepts:** `Strings.split`, `Map[Any, Any]`, `Collections.sort`, file I/O
 
 ---
 

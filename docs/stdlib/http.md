@@ -10,13 +10,13 @@ HTTP/1.1 client with GET, POST, PUT, DELETE support.
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
-| `HTTP.http_request` | `(method, url, headers, body, timeout_ms) as Map` | Full request |
-| `HTTP.get` | `(url as Text) as Map` | GET request |
-| `HTTP.post` | `(url as Text, body as Text) as Map` | POST request |
-| `HTTP.put` | `(url as Text, body as Text) as Map` | PUT request |
-| `HTTP.delete` | `(url as Text) as Map` | DELETE request |
+| `HTTP.http_request` | `(method, url, headers, body, timeout_ms) as Map[Any, Any]` | Full request |
+| `HTTP.get` | `(url as Text) as Map[Any, Any]` | GET request |
+| `HTTP.post` | `(url as Text, body as Text) as Map[Any, Any]` | POST request |
+| `HTTP.put` | `(url as Text, body as Text) as Map[Any, Any]` | PUT request |
+| `HTTP.delete` | `(url as Text) as Map[Any, Any]` | DELETE request |
 
-## Response Map
+## Response Map[Any, Any]
 
 Every response is a `Map[Any, Any]` with:
 
@@ -51,10 +51,11 @@ Every response is a `Map[Any, Any]` with:
 ```pooria
 use HTTP.
 use JSON.
+use Conversion.
 
 let resp be HTTP.get("https://api.example.com/data").
-let status be resp["status"].
-let body be resp["body"].
+let status be Conversion.expect_int(resp["status"]).
+let body be Conversion.expect_text(resp["body"]).
 
 print("Status: " + to_text(status)).
 if status == 200 then

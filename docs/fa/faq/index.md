@@ -106,7 +106,7 @@ let num be Conversion.expect_int(data).
 
 ### لیست‌ها و مپ‌ها تغییرپذیر هستند؟
 
-بله. هم `List` و هم `Map` تایپ‌های ارجاع تغییرپذیر هستند:
+بله. هم `List` و هم `Map[Any, Any]` تایپ‌های ارجاع تغییرپذیر هستند:
 
 ```pooria
 let items be [1, 2, 3].

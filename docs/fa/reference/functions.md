@@ -137,7 +137,7 @@ native sqrt(x as Num) as Num.
 ```pooria
 print(v as Any) as Void          # نوشتن به stdout + خط جدید
 input(prompt as Text) as Text    # خواندن یک خط از stdin
-len(v as Any) as Int             # طول Text، List یا Map
+len(v as Any) as Int             # طول Text، List یا Map[Any, Any]
 type_of(v as Any) as Text        # نام تایپ زمان اجرا
 to_text(v as Any) as Text        # چیدمان kanonikal متن
 to_int(v as Text) as Int         # تبدیل متن به عدد صحیح (در صورت معتبر بودن)

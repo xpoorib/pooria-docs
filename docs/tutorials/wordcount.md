@@ -1,6 +1,6 @@
 # Word Count Tutorial
 
-Count words in text, track frequencies with a Map, and display sorted results.
+Count words in text, track frequencies with a map, and display sorted results.
 
 ## The Problem
 
@@ -114,13 +114,13 @@ end
 |---------|---------------|
 | String splitting | `Strings.split(text, sep)` |
 | Lowercase | `Strings.lower(text)` |
-| Map operations | `Collections.has()`, `Collections.keys()` |
-| Map access | `counts[key]` |
+| Map[Any, Any] operations | `Collections.has()`, `Collections.keys()` |
+| Map[Any, Any] access | `counts[key]` |
 | Sorting | `Collections.sort(list)` |
 | File reading | `Files.read(path)` |
 
 ## Next Steps
 
 - Try the [Statistics Calculator](/tutorials/stats) tutorial
-- Learn about [Maps](/reference/variables#map-literals) in the reference
+- Learn about [Map[Any, Any]s](/reference/variables#map-literals) in the reference
 - Explore the [Collections](/stdlib/collections) module

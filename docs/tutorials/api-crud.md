@@ -21,46 +21,33 @@ use JSON.
 use Collections.
 use Binary.
 use Time.
+use Conversion.
 
-# Open database
-let db be DB.open("tasks").
-
-# Create app
-let app be Web.app().
-
-# Error handling middleware (register first!)
-Web.middleware(app, API.errors()).
-
-# CORS
-Web.middleware(app, Web.cors("*")).
-
-# List all tasks
-Web.get(app, "/tasks", function(req as Map) as Map
-  let keys be DB.keys(db).
-  let tasks be [].
-  for key in keys do
-    let result be DB.get(db, key).
+    let key_text be Conversion.expect_text(key).
+    let result be DB.get(db, key_text).
     if result[0] == 1 then
-      let text be Binary.bytes_str(result[1]).
-      Collections.push(tasks, {"id": key, "data": JSON.parse(text)}).
+      let bytes be Conversion.expect_list(result[1]).
+      let text be Binary.bytes_str(bytes).
+      Collections.push(tasks, {"id": key_text, "data": JSON.parse(text)}).
     end
   end
   return API.ok(tasks).
 end).
 
 # Get task by ID
-Web.get(app, "/tasks/:id", function(req as Map) as Map
+Web.get(app, "/tasks/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   let result be DB.get(db, id).
   if result[0] == 0 then
     return API.not_found("Task not found").
   end
-  let text be Binary.bytes_str(result[1]).
+  let bytes be Conversion.expect_list(result[1]).
+  let text be Binary.bytes_str(bytes).
   return API.ok({"id": id, "data": JSON.parse(text)}).
 end).
 
 # Create task
-Web.post(app, "/tasks", function(req as Map) as Map
+Web.post(app, "/tasks", function(req as Request) as Map[Any, Any]
   let body be API.body_object(req).
   let missing be API.missing_fields(body, ["title"]).
   if len(missing) > 0 then
@@ -72,7 +59,7 @@ Web.post(app, "/tasks", function(req as Map) as Map
 end).
 
 # Update task
-Web.put(app, "/tasks/:id", function(req as Map) as Map
+Web.put(app, "/tasks/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   let result be DB.get(db, id).
   if result[0] == 0 then
@@ -84,7 +71,7 @@ Web.put(app, "/tasks/:id", function(req as Map) as Map
 end).
 
 # Delete task
-Web.del(app, "/tasks/:id", function(req as Map) as Map
+Web.del(app, "/tasks/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   if DB.delete(db, id) then
     return API.no_content().
@@ -115,14 +102,16 @@ Creates `tasks.pdb`, `tasks.idx`, and `tasks.wal` files for persistent storage.
   text, encode it: `Binary.str_bytes(JSON.stringify(body))`.
 - `DB.get(db, key)` returns a two-element `List[Any]`: `[1, value]` when present,
   `[0, []]` when absent, `[-1, []]` when corrupt. Check `result[0]` before using
-  `result[1]`, and decode with `Binary.bytes_str(result[1])`.
+  `result[1]`, narrow the value with `Conversion.expect_list`, then decode with
+  `Binary.bytes_str`.
 
 ```pooria
 let result be DB.get(db, id).
 if result[0] == 0 then
   return API.not_found("Task not found").
 end
-let text be Binary.bytes_str(result[1]).
+let bytes be Conversion.expect_list(result[1]).
+let text be Binary.bytes_str(bytes).
 ```
 
 ### Error Middleware
@@ -143,7 +132,7 @@ if len(missing) > 0 then
 end
 ```
 
-`API.body_object` parses the body and ensures it's a Map. `API.missing_fields`
+`API.body_object` parses the body and ensures it's a map (`Map[Any, Any]`). `API.missing_fields`
 checks for required fields.
 
 ### Response Envelopes

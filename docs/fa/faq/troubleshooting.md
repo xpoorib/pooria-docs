@@ -140,7 +140,7 @@ let bigger be huge + 1.     # خطای زمان اجرا!
 
 # از Num برای مقادیر بزرگ استفاده کنید
 let large as Num be 1e18.
-let result be large + 1.    # OK
+let result be large + 1.0.    # OK
 ```
 
 ### «pooria: uncaught error»

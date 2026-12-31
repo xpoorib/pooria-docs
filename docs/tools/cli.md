@@ -28,7 +28,7 @@ por <command> [options] [arguments]
 | `por fmt [--check] <path>` | Format source in place; comments preserved |
 | `por lint <path>` | Lint source files |
 | `por doc <path>` | Generate documentation |
-| `por clean` | Clean build artifacts |
+| `por clean [directory]` | Recursively remove `*.pbc` under `directory` (default: current) |
 
 ### REPL
 

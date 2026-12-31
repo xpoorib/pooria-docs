@@ -45,7 +45,7 @@ use API.
 | تابع | توضیح |
 |-------|--------|
 | `API.body_json(req)` | تجزیه body به عنوان JSON (`""` → `{}`؛ JSON اشتباه fault با نوع `"json"`) |
-| `API.body_object(req)` | body به عنوان Map (غیراشیاء `"API: ..."` raised می‌کند) |
+| `API.body_object(req)` | body به عنوان Map[Any, Any] (غیراشیاء `"API: ..."` raised می‌کند) |
 | `API.body_array(req)` | body به عنوان List (غیرآرایه `"API: ..."` raised می‌کند) |
 | `API.path_param(req, name)` | گرفتن پارامتر مسیر (نداشتن `"API: ..."` raised می‌کند) |
 | `API.query_int(req, name, fallback)` | تجزیه query int (نداشتن/معتبر نبودن → fallback) |
@@ -74,21 +74,12 @@ Web.middleware(app, API.errors()).
 use Web.
 use API.
 use JSON.
-
-let app be Web.app().
-
-# پادکست‌ر مدیریت خطا (اول ثبت کنید!)
-Web.middleware(app, API.errors()).
-
-let store as Map[Text, Any] be {}.
-
-# لیست همه آیتم‌ها
-Web.get(app, "/items", function(req as Map) as Map
+Web.get(app, "/items", function(req as Request) as Map[Any, Any]
   return API.ok(store).
 end).
 
 # ایجاد آیتم
-Web.post(app, "/items", function(req as Map) as Map
+Web.post(app, "/items", function(req as Request) as Map[Any, Any]
   let body be API.body_object(req).
   let missing be API.missing_fields(body, ["name"]).
   if len(missing) > 0 then
@@ -100,7 +91,7 @@ Web.post(app, "/items", function(req as Map) as Map
 end).
 
 # گرفتن آیتم با ID
-Web.get(app, "/items/:id", function(req as Map) as Map
+Web.get(app, "/items/:id", function(req as Request) as Map[Any, Any]
   let id be API.path_param(req, "id").
   if not Collections.has(store, id) then
     return API.not_found("Item not found").
